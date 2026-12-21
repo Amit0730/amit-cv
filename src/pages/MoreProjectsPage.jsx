@@ -11,7 +11,7 @@ import {
     Sparkles 
 } from 'lucide-react';
 import { allWorkspaceProjects } from '../data/projects';
-import Navigation from '../components/Navigation';
+import Navigation from '../components/classic/ClassicNavigation';
 import Footer from '../components/Footer';
 import './MoreProjectsPage.css';
 

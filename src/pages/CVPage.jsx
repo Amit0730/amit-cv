@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FileText, Download, ArrowLeft, ExternalLink } from 'lucide-react';
-import Navigation from '../components/Navigation';
+import Navigation from '../components/classic/ClassicNavigation';
 import Footer from '../components/Footer';
 import './CVPage.css';
 

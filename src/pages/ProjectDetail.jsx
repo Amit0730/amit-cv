@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { projectsData, allWorkspaceProjects } from '../data/projects';
-import Navigation from '../components/Navigation';
+import Navigation from '../components/classic/ClassicNavigation';
 import Footer from '../components/Footer';
 import './ProjectDetail.css';
 
