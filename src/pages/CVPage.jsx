@@ -11,7 +11,6 @@ const CVPage = () => {
         window.scrollTo(0, 0);
     }, []);
 
-    const cvDocxPath = `${import.meta.env.BASE_URL}files/Amit_Kumar_Singh_CV.docx`;
     const cvPdfPath = `${import.meta.env.BASE_URL}files/Amit_Kumar_Singh_CV.pdf`;
 
     return (
@@ -75,14 +74,6 @@ const CVPage = () => {
                                     >
                                         <Download size={18} />
                                         <span>Download PDF</span>
-                                    </a>
-                                    <a
-                                        href={cvDocxPath}
-                                        download="Amit_Kumar_Singh_CV.docx"
-                                        className="btn btn-secondary cv-action-btn"
-                                    >
-                                        <Download size={18} />
-                                        <span>Download .docx</span>
                                     </a>
                                 </div>
                             </div>
