@@ -1,7 +1,7 @@
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { projectsData, allWorkspaceProjects } from '../../data/projects';
-import { ArrowRight, Download, ExternalLink, Layers } from 'lucide-react';
+import { ArrowRight, Layers } from 'lucide-react';
 import './ClassicProjects.css';
 
 const ClassicProjects = () => {
@@ -48,7 +48,6 @@ const ClassicProjects = () => {
 const ProjectCard = ({ project }) => {
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
-    const hasActions = Boolean(project.downloadLink || project.github);
 
     function handleMouseMove({ currentTarget, clientX, clientY }) {
         const { left, top } = currentTarget.getBoundingClientRect();
@@ -56,109 +55,63 @@ const ProjectCard = ({ project }) => {
         mouseY.set(clientY - top);
     }
 
-    const cardBody = (
-        <>
-            <div className="card-top-header">
-                <div className="card-title-with-logo">
-                    {project.logo && (
-                        <img
-                            src={project.logo}
-                            alt={`${project.title} logo`}
-                            className="project-card-logo"
-                        />
-                    )}
-                    <h3 className="project-title text-gradient">{project.title}</h3>
-                </div>
-                <span className="condition-pill-badge">
-                    <span className="pulse-green-dot-mini"></span>
-                    Working
-                </span>
-            </div>
-            <p className="project-desc">{project.description}</p>
-            <div className="project-tags">
-                {project.tags.map((tag, i) => (
-                    <span key={i} className="tag">{tag}</span>
-                ))}
-            </div>
-        </>
-    );
-
-    const cardSurface = (
-        <motion.div
-            className="project-card glass-panel"
-            onMouseMove={handleMouseMove}
-            variants={{
-                hidden: { opacity: 0, y: 50 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] } }
-            }}
-            whileHover={{ y: -10, transition: { duration: 0.3 } }}
-            style={{ height: '100%', cursor: 'pointer', position: 'relative', overflow: 'hidden' }}
-        >
-            <motion.div
-                className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition duration-300 group-hover:opacity-100"
-                style={{
-                    background: useMotionTemplate`
-                        radial-gradient(
-                            350px circle at ${mouseX}px ${mouseY}px,
-                            rgba(59, 130, 246, 0.15),
-                            transparent 80%
-                        )
-                    `,
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 0,
-                    pointerEvents: 'none',
-                    opacity: 0,
-                    transition: 'opacity 0.3s'
-                }}
-                whileHover={{ opacity: 1 }}
-            />
-
-            <div className="project-content" style={{ position: 'relative', zIndex: 1 }}>
-                {hasActions ? (
-                    <>
-                        <Link to={`/project/${project.id}`} className="project-card-link-area">
-                            {cardBody}
-                        </Link>
-                        <div className="project-card-actions">
-                            {project.downloadLink && (
-                                <a
-                                    href={project.downloadLink}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="card-action-btn primary"
-                                >
-                                    <Download size={15} />
-                                    <span>{project.downloadLabel || 'Download'}</span>
-                                </a>
-                            )}
-                            {project.github && (
-                                <a
-                                    href={project.github}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="card-action-btn secondary"
-                                >
-                                    <ExternalLink size={15} />
-                                    <span>GitHub</span>
-                                </a>
-                            )}
-                        </div>
-                    </>
-                ) : (
-                    cardBody
-                )}
-            </div>
-        </motion.div>
-    );
-
-    if (hasActions) {
-        return cardSurface;
-    }
-
     return (
         <Link to={`/project/${project.id}`} style={{ textDecoration: 'none', display: 'block' }}>
-            {cardSurface}
+            <motion.div
+                className="project-card glass-panel"
+                onMouseMove={handleMouseMove}
+                variants={{
+                    hidden: { opacity: 0, y: 50 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] } }
+                }}
+                whileHover={{ y: -10, transition: { duration: 0.3 } }}
+                style={{ height: '100%', cursor: 'pointer', position: 'relative', overflow: 'hidden' }}
+            >
+                <motion.div
+                    className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition duration-300 group-hover:opacity-100"
+                    style={{
+                        background: useMotionTemplate`
+                            radial-gradient(
+                                350px circle at ${mouseX}px ${mouseY}px,
+                                rgba(59, 130, 246, 0.15),
+                                transparent 80%
+                            )
+                        `,
+                        position: 'absolute',
+                        inset: 0,
+                        zIndex: 0,
+                        pointerEvents: 'none',
+                        opacity: 0,
+                        transition: 'opacity 0.3s'
+                    }}
+                    whileHover={{ opacity: 1 }}
+                />
+
+                <div className="project-content" style={{ position: 'relative', zIndex: 1 }}>
+                    <div className="card-top-header">
+                        <div className="card-title-with-logo">
+                            {project.logo && (
+                                <img
+                                    src={project.logo}
+                                    alt={`${project.title} logo`}
+                                    className="project-card-logo"
+                                />
+                            )}
+                            <h3 className="project-title text-gradient">{project.title}</h3>
+                        </div>
+                        <span className="condition-pill-badge">
+                            <span className="pulse-green-dot-mini"></span>
+                            Working
+                        </span>
+                    </div>
+                    <p className="project-desc">{project.description}</p>
+                    <div className="project-tags">
+                        {project.tags.map((tag, i) => (
+                            <span key={i} className="tag">{tag}</span>
+                        ))}
+                    </div>
+                </div>
+            </motion.div>
         </Link>
     );
 };

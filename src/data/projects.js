@@ -30,7 +30,7 @@ export const projectsData = [
         downloadLink: 'https://github.com/Amit0730/PAVIS/releases/download/v1.0.0/PAVIS-v1.0.0-win64.exe',
         downloadLabel: 'Download for Windows',
         version: '1.0.0',
-        downloadNote: 'Standalone native Windows x64 executable (11.04 MB, no Python required). Compiled with Nuitka — source code kept private.',
+        downloadNote: 'Standalone native Windows x64 executable (11.04 MB, no Python required). Compiled with Nuitka — full source code available on GitHub.',
         gallery: [
             `${import.meta.env.BASE_URL}images/projects/pavis-diagnostics.png`,
             `${import.meta.env.BASE_URL}images/projects/pavis-antivirus.png`,
