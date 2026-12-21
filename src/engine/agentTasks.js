@@ -378,7 +378,7 @@ export const INITIAL_TASKS = [
         targetId: 'builder-project-card-1',
         section: 'projects',
         action: 'component',
-        label: 'mounting Aesthetic Clock',
+        label: 'mounting PAVIS card',
         corner: 'tr',
         duration: 1.0,
         dependencies: []

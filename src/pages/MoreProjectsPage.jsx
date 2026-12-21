@@ -44,7 +44,7 @@ const MoreProjectsPage = () => {
                 return project.category.includes('Web') || project.category.includes('Games') || project.category.includes('Profile');
             }
             if (activeCategory === 'Tools & Extensions') {
-                return project.category.includes('Tools') || project.category.includes('Networking') || project.category.includes('Extensions') || project.category.includes('UI');
+                return project.category.includes('Tools') || project.category.includes('Networking') || project.category.includes('Extensions') || project.category.includes('UI') || project.category.includes('Security') || project.category.includes('Systems');
             }
             return true;
         });

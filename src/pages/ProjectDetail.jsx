@@ -35,6 +35,10 @@ const ProjectDetail = () => {
     }
 
     const hasGallery = project.gallery && project.gallery.length > 0;
+    const hasDownload = Boolean(project.apkLink || project.apkComingSoon || project.downloadLink);
+    const liveUrl = project.liveLink || (project.isInternalRoute ? null : project.link);
+    const showLiveButton = Boolean(liveUrl && liveUrl !== '#' && liveUrl !== project.github);
+    const showGithubButton = Boolean(project.github);
 
     return (
         <div className="app-container">
@@ -60,7 +64,21 @@ const ProjectDetail = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.7, delay: 0.2 }}
                         >
-                            <h1 className="detail-title text-gradient">{project.title}</h1>
+                            <div className="detail-title-row">
+                                {project.logo && (
+                                    <img
+                                        src={project.logo}
+                                        alt={`${project.title} logo`}
+                                        className="detail-project-logo"
+                                    />
+                                )}
+                                <div>
+                                    <h1 className="detail-title text-gradient">{project.title}</h1>
+                                    {project.tagline && (
+                                        <p className="detail-tagline">{project.tagline}</p>
+                                    )}
+                                </div>
+                            </div>
                             <div className="detail-tags">
                                 {project.tags.map((tag, i) => (
                                     <span key={i} className="detail-tag">{tag}</span>
@@ -68,7 +86,7 @@ const ProjectDetail = () => {
                             </div>
                         </motion.div>
 
-                        <div className={`detail-content ${!hasGallery && !project.apkLink ? 'single-col' : ''}`}>
+                        <div className={`detail-content ${!hasGallery && !hasDownload ? 'single-col' : ''}`}>
                             <motion.div
                                 className="detail-info"
                                 initial={{ opacity: 0, y: 30 }}
@@ -78,14 +96,34 @@ const ProjectDetail = () => {
                                 <h3>About the Project</h3>
                                 <p className="detail-text">{project.description}</p>
 
-                                {project.link && project.link !== '#' && (
-                                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                                        View Live Project
-                                    </a>
+                                {project.highlights && project.highlights.length > 0 && (
+                                    <div className="detail-highlights">
+                                        <h4>Verified Capabilities</h4>
+                                        <ul>
+                                            {project.highlights.map((item, i) => (
+                                                <li key={i}>{item}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+
+                                {(showLiveButton || showGithubButton) && (
+                                    <div className="detail-action-row">
+                                        {showLiveButton && (
+                                            <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary detail-btn">
+                                                View Live Project
+                                            </a>
+                                        )}
+                                        {showGithubButton && (
+                                            <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary detail-btn">
+                                                View on GitHub
+                                            </a>
+                                        )}
+                                    </div>
                                 )}
                             </motion.div>
 
-                            {(hasGallery || project.apkLink || project.apkComingSoon) && (
+                            {(hasGallery || hasDownload) && (
                                 <motion.div
                                     className="detail-media-column"
                                     initial={{ opacity: 0, y: 30 }}
@@ -105,10 +143,24 @@ const ProjectDetail = () => {
                                         </div>
                                     )}
 
-                                    {(project.apkLink || project.apkComingSoon) && (
+                                    {hasDownload && (
                                         <div className="detail-download" style={{ marginTop: hasGallery ? '3rem' : '0', textAlign: 'center' }}>
                                             <h3 style={{ marginBottom: '1.5rem' }}>Download Application</h3>
-                                            {project.apkLink ? (
+                                            {project.downloadLink ? (
+                                                <a
+                                                    href={project.downloadLink}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="detail-download-btn"
+                                                >
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                                    </svg>
+                                                    {project.downloadLabel || 'Download'}
+                                                </a>
+                                            ) : project.apkLink ? (
                                                 <a href={project.apkLink} download className="btn btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -133,6 +185,9 @@ const ProjectDetail = () => {
                                                 }}>
                                                     ⏳ APK Live Soon
                                                 </div>
+                                            )}
+                                            {project.downloadNote && (
+                                                <p className="detail-download-note">{project.downloadNote}</p>
                                             )}
                                             {project.version && (
                                                 <p style={{ marginTop: '12px', fontSize: '14px', color: 'var(--text-secondary)' }}>

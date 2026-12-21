@@ -22,7 +22,7 @@ const TRACK_RECORDS = [
     {
         role: "Two sites in production",
         org: "Live on Vercel & GitHub",
-        desc: "Expensy, Aesthetic Clock, MediCore with active users & real metrics",
+        desc: "Expensy, PAVIS, Aesthetic Clock & MediCore — live apps & systems",
         year: "LIVE",
         agent: "Review"
     },

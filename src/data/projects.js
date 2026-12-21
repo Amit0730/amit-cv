@@ -10,13 +10,33 @@ export const projectsData = [
         gallery: []
     },
     {
-        id: 'aesthetic-clock',
-        title: 'Aesthetic Clock',
-        description: 'A premium, full-screen aesthetic clock experience. It features glassmorphism UI, hidden productivity tools (Timer & Alarm), and a "Study Focus" mode that uses completely local, offline AI (MediaPipe Face Landmarker) to track eye movement and wake the user up via alarm if they fall asleep.',
-        tags: ['React', 'Vite', 'MediaPipe AI', 'Glassmorphism'],
-        link: `${import.meta.env.BASE_URL}aesthetic-time/index.html`,
-        apkLink: `${import.meta.env.BASE_URL}apks/clock-app-debug.apk`,
-        gallery: []
+        id: 'pavis',
+        title: 'PAVIS',
+        tagline: 'Intelligent Windows Security & System Health Monitor',
+        logo: `${import.meta.env.BASE_URL}logos/pavis.png`,
+        description: 'A local-first Windows security, antivirus orchestration, and system health monitoring desktop application. Runs 12 diagnostic modules (CPU, RAM, Storage, GPU, Battery, Temperature, Windows, Drivers, Security, Network, Startup, History) with Win32 API fallbacks and honest partial-coverage reporting, integrates a background Microsoft Defender full-scan worker, investigates boot-duration anomalies via median/MAD baselines, stores scan history in local SQLite, includes a dark cybersecurity dashboard with system tray launcher, and supports optional loopback-only local Qwen3 AI troubleshooting.',
+        highlights: [
+            '12 health & diagnostic modules with PowerShell/CIM probes and native Win32 API fallbacks, plus a fast launch-time Quick check.',
+            'Isolated Microsoft Defender full-scan worker (below-normal priority, lock-file guard, delayed sign-in scheduling, completion timestamp & detection history checks).',
+            '4-stage Startup & Resource Investigation pipeline (Collect → Learn → Investigate → Verify) using median + MAD baselines.',
+            'Local SQLite scan history with configurable retention (1–10,000 scans), repeat-finding detection, and duration trend chart.',
+            'Plain-language troubleshooting steps with toggleable raw JSON technical evidence and dark/light themes.',
+            'Standalone deterministic security agent module (SHA-256 hashing, Shannon entropy, EICAR & script heuristics, reversible quarantine, HMAC-SHA256 loopback mesh) with optional local Qwen3 AI advice.',
+            '64-bit C#/.NET launcher with single-instance mutex, system tray icon, and per-user Windows Startup automation.'
+        ],
+        tags: ['Python 3.12', 'Windows', 'Microsoft Defender', 'PowerShell / Win32', 'SQLite', 'Local Qwen3 AI', 'C# Launcher', 'System Tray'],
+        link: 'https://github.com/Amit0730/PAVIS',
+        github: 'https://github.com/Amit0730/PAVIS',
+        downloadLink: 'https://github.com/Amit0730/PAVIS/releases',
+        downloadLabel: 'Download for Windows',
+        downloadNote: 'Showcase repository — source code is kept private. Compiled Windows binary release coming soon on GitHub Releases.',
+        gallery: [
+            `${import.meta.env.BASE_URL}images/projects/pavis-diagnostics.png`,
+            `${import.meta.env.BASE_URL}images/projects/pavis-antivirus.png`,
+            `${import.meta.env.BASE_URL}images/projects/pavis-investigation.png`,
+            `${import.meta.env.BASE_URL}images/projects/pavis-history.png`,
+            `${import.meta.env.BASE_URL}images/projects/pavis-settings.png`
+        ]
     },
     {
         id: 'smart-management-system',
@@ -42,16 +62,36 @@ export const allWorkspaceProjects = [
         featured: true
     },
     {
+        id: 'pavis',
+        title: 'PAVIS',
+        folder: 'PAVIS',
+        category: 'Security & Systems',
+        condition: 'Working',
+        logo: `${import.meta.env.BASE_URL}logos/pavis.png`,
+        description: 'Local-first Windows security, Microsoft Defender full-scan orchestration, and 12-module system health monitor with SQLite history, startup baselines, system tray launcher, and optional local Qwen3 AI advice.',
+        tags: ['Python 3.12', 'Windows', 'Microsoft Defender', 'SQLite', 'Win32 API', 'Local Qwen3 AI'],
+        link: '/project/pavis',
+        isInternalRoute: true,
+        github: 'https://github.com/Amit0730/PAVIS',
+        downloadLink: 'https://github.com/Amit0730/PAVIS/releases',
+        downloadLabel: 'Download for Windows',
+        featured: true
+    },
+    {
         id: 'aesthetic-clock',
         title: 'Aesthetic Clock',
         folder: 'ISA / clock-app',
         category: 'Productivity & AI',
         condition: 'Working',
-        description: 'Full-screen aesthetic clock with offline MediaPipe Face Landmarker AI to monitor study drowsiness and trigger alarms.',
+        description: 'A premium, full-screen aesthetic clock experience. It features glassmorphism UI, hidden productivity tools (Timer & Alarm), and a "Study Focus" mode that uses completely local, offline AI (MediaPipe Face Landmarker) to track eye movement and wake the user up via alarm if they fall asleep.',
         tags: ['React', 'Vite', 'MediaPipe AI', 'Glassmorphism'],
         link: '/project/aesthetic-clock',
         isInternalRoute: true,
-        featured: true
+        liveLink: `${import.meta.env.BASE_URL}aesthetic-time/index.html`,
+        apkLink: `${import.meta.env.BASE_URL}apks/clock-app-debug.apk`,
+        github: 'https://github.com/Amit0730/clock-app',
+        gallery: [],
+        featured: false
     },
     {
         id: 'smart-management-system',

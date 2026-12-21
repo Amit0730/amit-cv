@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { projectsData, allWorkspaceProjects } from '../data/projects';
-import { ArrowRight, Layers } from 'lucide-react';
+import { ArrowRight, Download, ExternalLink, Layers } from 'lucide-react';
 import { useBuildEngine } from '../context/BuildEngineContext';
 import AgentBuilderFrame from './AgentBuilderFrame';
 import './Projects.css';
@@ -79,7 +79,7 @@ const Projects = () => {
                             agentName="Component"
                             action="mounting"
                             color="#3B82F6"
-                            label="card 02: aesthetic clock"
+                            label="card 02: pavis"
                             isBuilding={buildingStates.projects}
                             isDelivered={projectsDelivered.card2}
                         >
@@ -136,6 +136,7 @@ const Projects = () => {
 const ProjectCard = memo(({ frameId, project, index, isDelivered }) => {
     const { componentStages = {}, presentationFallbacks = {}, agentsActive = true } = useBuildEngine();
     const stage = isDelivered || !agentsActive || presentationFallbacks[frameId] || presentationFallbacks['projects'] ? 4 : (componentStages[frameId] || 0);
+    const hasActions = Boolean(project.downloadLink || project.github);
 
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
@@ -168,69 +169,128 @@ const ProjectCard = memo(({ frameId, project, index, isDelivered }) => {
         );
     }
 
-    return (
-        <Link to={`/project/${project.id}`} style={{ textDecoration: 'none', display: 'block', height: '100%', pointerEvents: stage >= 4 ? 'auto' : 'none' }}>
-            <motion.div
-                className={`project-card glass-panel ${stage < 4 ? 'card-assembling' : ''}`}
-                onMouseMove={handleMouseMove}
-                initial={{ opacity: 0.6, scale: 0.95 }}
-                animate={{ 
-                    opacity: 1, 
-                    scale: 1
-                }}
-                transition={{ type: 'spring', damping: 20, stiffness: 120 }}
-                whileHover={stage >= 4 ? { y: -6, transition: { duration: 0.25 } } : {}}
-                style={{ height: '100%', cursor: stage >= 4 ? 'pointer' : 'default', position: 'relative', overflow: 'hidden' }}
-            >
-                <motion.div
-                    className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition duration-300 group-hover:opacity-100"
-                    style={{
-                        background: cardGradient,
-                        position: 'absolute',
-                        inset: 0,
-                        zIndex: 0,
-                        pointerEvents: 'none',
-                        opacity: stage >= 4 ? undefined : 0,
-                        transition: 'opacity 0.3s'
-                    }}
-                    whileHover={{ opacity: 1 }}
-                />
-
-                <div className="project-content" style={{ position: 'relative', zIndex: 1 }}>
-                    <div className="card-top-header">
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-                            <span className="card-index-num">{String(index + 1).padStart(2, '0')}</span>
-                            <h3 className="project-title text-gradient">{project.title}</h3>
-                        </div>
-                        {stage >= 4 && (
-                            <span className="condition-pill-badge">
-                                <span className="pulse-green-dot-mini"></span>
-                                Working
-                            </span>
-                        )}
-                    </div>
-                    {stage >= 2 ? (
-                        <p className="project-desc">{project.description}</p>
-                    ) : (
-                        <div className="wireframe-desc-stack" style={{ margin: '14px 0' }}>
-                            <span className="wireframe-bar" style={{ width: '85%' }} />
-                            <span className="wireframe-bar" style={{ width: '60%' }} />
-                        </div>
+    const cardBody = (
+        <>
+            <div className="card-top-header">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', minWidth: 0 }}>
+                    <span className="card-index-num">{String(index + 1).padStart(2, '0')}</span>
+                    {project.logo && (
+                        <img
+                            src={project.logo}
+                            alt={`${project.title} logo`}
+                            className="project-card-logo"
+                        />
                     )}
-                    <div className="project-tags">
-                        {stage >= 3 ? (
-                            project.tags.map((tag, i) => (
-                                <span key={i} className="tag">{tag}</span>
-                            ))
-                        ) : (
-                            <div className="wireframe-tags-row">
-                                <span className="wireframe-tag-slot" />
-                                <span className="wireframe-tag-slot" />
+                    <h3 className="project-title text-gradient">{project.title}</h3>
+                </div>
+                {stage >= 4 && (
+                    <span className="condition-pill-badge">
+                        <span className="pulse-green-dot-mini"></span>
+                        Working
+                    </span>
+                )}
+            </div>
+            {stage >= 2 ? (
+                <p className="project-desc">{project.description}</p>
+            ) : (
+                <div className="wireframe-desc-stack" style={{ margin: '14px 0' }}>
+                    <span className="wireframe-bar" style={{ width: '85%' }} />
+                    <span className="wireframe-bar" style={{ width: '60%' }} />
+                </div>
+            )}
+            <div className="project-tags">
+                {stage >= 3 ? (
+                    project.tags.map((tag, i) => (
+                        <span key={i} className="tag">{tag}</span>
+                    ))
+                ) : (
+                    <div className="wireframe-tags-row">
+                        <span className="wireframe-tag-slot" />
+                        <span className="wireframe-tag-slot" />
+                    </div>
+                )}
+            </div>
+        </>
+    );
+
+    const cardSurface = (
+        <motion.div
+            className={`project-card glass-panel ${stage < 4 ? 'card-assembling' : ''}`}
+            onMouseMove={handleMouseMove}
+            initial={{ opacity: 0.6, scale: 0.95 }}
+            animate={{ 
+                opacity: 1, 
+                scale: 1
+            }}
+            transition={{ type: 'spring', damping: 20, stiffness: 120 }}
+            whileHover={stage >= 4 ? { y: -6, transition: { duration: 0.25 } } : {}}
+            style={{ height: '100%', cursor: stage >= 4 ? 'pointer' : 'default', position: 'relative', overflow: 'hidden' }}
+        >
+            <motion.div
+                className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition duration-300 group-hover:opacity-100"
+                style={{
+                    background: cardGradient,
+                    position: 'absolute',
+                    inset: 0,
+                    zIndex: 0,
+                    pointerEvents: 'none',
+                    opacity: stage >= 4 ? undefined : 0,
+                    transition: 'opacity 0.3s'
+                }}
+                whileHover={{ opacity: 1 }}
+            />
+
+            <div className="project-content" style={{ position: 'relative', zIndex: 1 }}>
+                {hasActions ? (
+                    <>
+                        <Link
+                            to={`/project/${project.id}`}
+                            className="project-card-link-area"
+                            style={{ pointerEvents: stage >= 4 ? 'auto' : 'none' }}
+                        >
+                            {cardBody}
+                        </Link>
+                        {stage >= 4 && (
+                            <div className="project-card-actions">
+                                {project.downloadLink && (
+                                    <a
+                                        href={project.downloadLink}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="card-action-btn primary"
+                                    >
+                                        <Download size={15} />
+                                        <span>{project.downloadLabel || 'Download'}</span>
+                                    </a>
+                                )}
+                                {project.github && (
+                                    <a
+                                        href={project.github}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="card-action-btn secondary"
+                                    >
+                                        <ExternalLink size={15} />
+                                        <span>GitHub</span>
+                                    </a>
+                                )}
                             </div>
                         )}
-                    </div>
-                </div>
-            </motion.div>
+                    </>
+                ) : (
+                    cardBody
+                )}
+            </div>
+        </motion.div>
+    );
+
+    if (hasActions) {
+        return cardSurface;
+    }
+
+    return (
+        <Link to={`/project/${project.id}`} style={{ textDecoration: 'none', display: 'block', height: '100%', pointerEvents: stage >= 4 ? 'auto' : 'none' }}>
+            {cardSurface}
         </Link>
     );
 });
