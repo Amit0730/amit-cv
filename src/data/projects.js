@@ -27,9 +27,10 @@ export const projectsData = [
         tags: ['Python 3.12', 'Windows', 'Microsoft Defender', 'PowerShell / Win32', 'SQLite', 'Local Qwen3 AI', 'C# Launcher', 'System Tray'],
         link: 'https://github.com/Amit0730/PAVIS',
         github: 'https://github.com/Amit0730/PAVIS',
-        downloadLink: 'https://github.com/Amit0730/PAVIS/releases',
+        downloadLink: 'https://github.com/Amit0730/PAVIS/releases/download/v1.0.0/PAVIS-v1.0.0-win64.exe',
         downloadLabel: 'Download for Windows',
-        downloadNote: 'Showcase repository — source code is kept private. Compiled Windows binary release coming soon on GitHub Releases.',
+        version: '1.0.0',
+        downloadNote: 'Standalone native Windows x64 executable (11.04 MB, no Python required). Compiled with Nuitka — source code kept private.',
         gallery: [
             `${import.meta.env.BASE_URL}images/projects/pavis-diagnostics.png`,
             `${import.meta.env.BASE_URL}images/projects/pavis-antivirus.png`,
@@ -73,7 +74,7 @@ export const allWorkspaceProjects = [
         link: '/project/pavis',
         isInternalRoute: true,
         github: 'https://github.com/Amit0730/PAVIS',
-        downloadLink: 'https://github.com/Amit0730/PAVIS/releases',
+        downloadLink: 'https://github.com/Amit0730/PAVIS/releases/download/v1.0.0/PAVIS-v1.0.0-win64.exe',
         downloadLabel: 'Download for Windows',
         featured: true
     },
