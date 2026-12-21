@@ -99,12 +99,49 @@
     color: #FFFFFF;
 }
 
-@media (max-width: 500px) {
-    .nav-pill-links {
-        gap: 10px;
+@media (max-width: 640px) {
+    .nav-fixed-wrapper {
+        padding: 0 0.5rem;
     }
+
+    .nav-pill-bar {
+        max-width: calc(100vw - 1rem);
+        padding: 5px 10px 5px 6px;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .nav-pill-bar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-monogram-circle {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+    }
+
+    .nav-pill-links {
+        gap: 6px;
+        margin-left: 2px;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+
     .nav-item {
-        font-size: 0.8rem;
+        font-size: 0.76rem;
+        padding: 3px 5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .nav-item-cv,
+    .nav-item-old-website {
+        padding: 3px 8px;
+        font-size: 0.74rem;
     }
 }
 

@@ -246,6 +246,38 @@
     white-space: nowrap;
 }
 
+@keyframes pulseGlowAmber {
+    0% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 7px rgba(245, 158, 11, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+    }
+}
+
+.pulse-amber-dot-mini {
+    width: 7px;
+    height: 7px;
+    background-color: #f59e0b;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulseGlowAmber 1.9s infinite;
+    flex-shrink: 0;
+}
+
+.more-condition-badge.in-progress {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.4);
+    color: #fbbf24;
+}
+
+.more-status-verified.in-progress {
+    color: #fbbf24;
+}
+
 .more-card-title {
     font-size: 1.4rem;
     font-weight: 700;
@@ -257,9 +289,18 @@
 .more-card-tags {
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
     gap: 0.45rem;
     margin-bottom: 1.75rem;
     flex-grow: 1;
+}
+
+.more-card-tags .tag {
+    align-self: flex-start;
+    height: auto;
+    line-height: 1.3;
+    white-space: nowrap;
 }
 
 .more-card-footer {

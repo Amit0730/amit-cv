@@ -23,6 +23,15 @@ const MoreProjectsPage = () => {
         window.scrollTo(0, 0);
     }, []);
 
+    const workingCount = useMemo(
+        () => allWorkspaceProjects.filter(p => p.condition === 'Working').length,
+        []
+    );
+    const currentlyWorkingCount = useMemo(
+        () => allWorkspaceProjects.filter(p => p.condition === 'Currently Working').length,
+        []
+    );
+
     const categories = ['All', 'AI & Machine Learning', 'Mobile & Native', 'Web & Cloud', 'Tools & Extensions'];
 
     const filteredProjects = useMemo(() => {
@@ -92,10 +101,12 @@ const MoreProjectsPage = () => {
                             <div className="more-condition-banner">
                                 <div className="more-status-indicator">
                                     <span className="pulse-green-dot"></span>
-                                    <span className="more-status-bold">Condition: Working</span>
+                                    <span className="more-status-bold">{workingCount} Working</span>
                                 </div>
                                 <span className="more-status-sub">
-                                    ✓ All {allWorkspaceProjects.length} projects tested & operational
+                                    {currentlyWorkingCount > 0
+                                        ? `✓ ${workingCount} completed & live · ${currentlyWorkingCount} currently working`
+                                        : `✓ All ${allWorkspaceProjects.length} projects tested & operational`}
                                 </span>
                             </div>
                         </motion.div>
@@ -166,9 +177,9 @@ const MoreProjectsPage = () => {
                                 >
                                     <div className="more-card-header">
                                         <span className="more-card-cat">{project.category}</span>
-                                        <span className="more-condition-badge">
-                                            <span className="pulse-green-dot-mini"></span>
-                                            Condition: {project.condition}
+                                        <span className={`more-condition-badge ${project.condition === 'Currently Working' ? 'in-progress' : ''}`}>
+                                            <span className={project.condition === 'Currently Working' ? 'pulse-amber-dot-mini' : 'pulse-green-dot-mini'}></span>
+                                            {project.condition === 'Currently Working' ? 'Currently Working' : `Condition: ${project.condition}`}
                                         </span>
                                     </div>
 
@@ -196,6 +207,11 @@ const MoreProjectsPage = () => {
                                                 <span>Live Demo</span>
                                                 <ExternalLink size={14} />
                                             </a>
+                                        ) : project.condition === 'Currently Working' ? (
+                                            <span className="more-status-verified in-progress">
+                                                <span className="pulse-amber-dot-mini"></span>
+                                                <span>Currently Working</span>
+                                            </span>
                                         ) : (
                                             <span className="more-status-verified">
                                                 <CheckCircle2 size={14} className="verified-icon" />
