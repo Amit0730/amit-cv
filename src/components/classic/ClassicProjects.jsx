@@ -33,11 +33,10 @@ const ClassicProjects = () => {
                         }
                     }}
                 >
-                    {projectsData.map((project, index) => (
-                        <ProjectCard key={index} project={project} />
+                    {projectsData.map(project => (
+                        <ProjectCard key={project.id} project={project} />
                     ))}
 
-                    {/* 4th Card: More Card near 3rd Project (Navigates to dedicated /more page) */}
                     <MoreCard totalCount={allWorkspaceProjects.length} />
                 </motion.div>
             </div>

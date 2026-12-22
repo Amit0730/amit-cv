@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node -e \"const fs=require('fs'),p=require('path'); const routes=['new','cv','more','project/expensy','project/pavis','project/aesthetic-clock','project/smart-management-system']; for(const r of routes){ fs.mkdirSync(p.join('dist',r), {recursive:true}); fs.copyFileSync('dist/index.html', p.join('dist',r,'index.html')); } if(fs.existsSync('public/404.html')) fs.copyFileSync('public/404.html', 'dist/404.html');\"",
+    "build": "vite build && node -e \"const fs=require('fs'),p=require('path'); const routes=['new','cv','more','project/expensy','project/pavis','project/campus-energy-intelligence','project/aesthetic-clock','project/smart-management-system']; for(const r of routes){ fs.mkdirSync(p.join('dist',r), {recursive:true}); fs.copyFileSync('dist/index.html', p.join('dist',r,'index.html')); } if(fs.existsSync('public/404.html')) fs.copyFileSync('public/404.html', 'dist/404.html');\"",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -214,3 +214,20 @@
     font-size: 1.2rem;
     opacity: 0.5;
 }
+
+.project-screenshot {
+    margin: 0;
+    min-width: 0;
+}
+
+.project-screenshot .gallery-item {
+    aspect-ratio: 1440 / 940;
+    cursor: zoom-in;
+}
+
+.project-screenshot figcaption {
+    margin-top: 0.65rem;
+    color: #b3bdcc;
+    font-size: 0.93rem;
+    line-height: 1.5;
+}

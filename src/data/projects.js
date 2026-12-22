@@ -1,3 +1,25 @@
+const campusEnergy = {
+    id: 'campus-energy-intelligence',
+    title: 'Campus Energy Intelligence',
+    tagline: 'Campus Nexus · Lovely Professional University',
+    description: 'Explore a 3D model of LPU and compare electricity use across 59 campus locations. Select a building to see its power demand, follow the animated current paths or open the meter table to find the highest loads. The demo uses simulated readings that refresh every five seconds.',
+    tags: ['Next.js', 'TypeScript', 'Three.js', 'Python', 'FastAPI', 'LightGBM'],
+    highlights: [
+        'Switch between current, voltage, power and daily energy on the full-screen map.',
+        'Follow an eight-stop guided tour or explore classroom views in Admissions and Block 34.',
+        'Search the meter table and jump to buildings with known map locations.',
+        'The repository also includes the forecasting and anomaly detection work behind the project.'
+    ],
+    link: 'https://campus-energy-intelligence-beta.vercel.app/',
+    liveLabel: 'Live demo on Vercel',
+    github: 'https://github.com/Amit0730/campus-energy-intelligence-and-anomaly-detection',
+    gallery: [
+        { src: `${import.meta.env.BASE_URL}images/projects/portfolio-campus.jpg`, caption: 'LPU campus with simulated current by building' },
+        { src: `${import.meta.env.BASE_URL}images/projects/portfolio-tour.jpg`, caption: 'Guided tour of Admissions, Block 30' },
+        { src: `${import.meta.env.BASE_URL}images/projects/portfolio-meters.jpg`, caption: 'Block meters ranked by power demand' }
+    ]
+};
+
 export const projectsData = [
     {
         id: 'expensy',
@@ -39,6 +61,7 @@ export const projectsData = [
             `${import.meta.env.BASE_URL}images/projects/pavis-settings.png`
         ]
     },
+    campusEnergy,
     {
         id: 'smart-management-system',
         title: 'Smart Management System',
@@ -95,6 +118,16 @@ export const allWorkspaceProjects = [
         featured: false
     },
     {
+        ...campusEnergy,
+        folder: 'supervised learning',
+        category: 'AI & Machine Learning',
+        condition: 'Working',
+        link: '/project/campus-energy-intelligence',
+        liveLink: campusEnergy.link,
+        isInternalRoute: true,
+        featured: true
+    },
+    {
         id: 'smart-management-system',
         title: 'Smart Management System',
         folder: 'Smart-Management-System',
@@ -104,18 +137,6 @@ export const allWorkspaceProjects = [
         tags: ['Tailwind CSS', 'JavaScript', 'Live Demo', 'Hospital System'],
         link: 'https://amit0730.github.io/Smart-Management-System/',
         featured: true
-    },
-    {
-        id: 'campus-energy-intelligence',
-        title: 'Campus Energy Intelligence & Anomaly Detection',
-        folder: 'supervised learning / GitHub_WebApp',
-        category: 'AI & Machine Learning',
-        condition: 'Working',
-        description: 'Campus energy consumption forecasting & anomaly detection system achieving XGBoost R² = 0.8855, 95.1% directional accuracy, and 99.64% precision.',
-        tags: ['Python', 'Streamlit', 'XGBoost', 'Scikit-Learn', 'Pandas'],
-        link: 'https://campus-energy-intelligence.streamlit.app',
-        github: 'https://github.com/Amit0730/campus-energy-intelligence-and-anomaly-detection',
-        featured: false
     },
     {
         id: 'dbscan-disaster-hotspots',

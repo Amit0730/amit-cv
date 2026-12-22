@@ -111,7 +111,7 @@ const ProjectDetail = () => {
                                     <div className="detail-action-row">
                                         {showLiveButton && (
                                             <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary detail-btn">
-                                                View Live Project
+                                                {project.liveLabel || 'View Live Project'}
                                             </a>
                                         )}
                                         {showGithubButton && (
@@ -134,7 +134,14 @@ const ProjectDetail = () => {
                                         <div className="detail-gallery">
                                             <h3>Gallery & Previews</h3>
                                             <div className="gallery-grid">
-                                                {project.gallery.map((imgUrl, i) => (
+                                                {project.gallery.map((imgUrl, i) => typeof imgUrl === 'object' ? (
+                                                    <figure key={imgUrl.src} className="project-screenshot">
+                                                        <a href={imgUrl.src} target="_blank" rel="noopener noreferrer" className="gallery-item glass-panel">
+                                                            <img src={imgUrl.src} alt={imgUrl.caption} loading={i === 0 ? 'eager' : 'lazy'} />
+                                                        </a>
+                                                        <figcaption>{imgUrl.caption}</figcaption>
+                                                    </figure>
+                                                ) : (
                                                     <div key={i} className="gallery-item glass-panel">
                                                         <img src={imgUrl} alt={`${project.title} screenshot ${i + 1}`} />
                                                     </div>

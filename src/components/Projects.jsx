@@ -92,33 +92,35 @@ const Projects = () => {
                         </AgentBuilderFrame>
                     )}
 
-                    {/* Card 03 - Built by Component Agent */}
-                    {projectsData[2] && (
-                        <AgentBuilderFrame
-                            id="builder-project-card-2"
-                            agentName="Component"
-                            action="mounting"
-                            color="#3B82F6"
-                            label="card 03: hospital sys"
-                            isBuilding={buildingStates.projects}
-                            isDelivered={projectsDelivered.card3}
-                        >
-                            <ProjectCard 
-                                frameId="builder-project-card-2"
-                                project={projectsData[2]} 
-                                index={2} 
+                    {projectsData.slice(2).map((project, offset) => {
+                        const frameId = offset === 0 ? 'builder-project-card-2' : `builder-project-${project.id}`;
+                        return (
+                            <AgentBuilderFrame
+                                key={project.id}
+                                id={frameId}
+                                agentName="Component"
+                                action="mounting"
+                                color="#3B82F6"
+                                label={`card ${String(offset + 3).padStart(2, '0')}: ${project.title}`}
+                                isBuilding={buildingStates.projects}
                                 isDelivered={projectsDelivered.card3}
-                            />
-                        </AgentBuilderFrame>
-                    )}
+                            >
+                                <ProjectCard
+                                    frameId={frameId}
+                                    project={project}
+                                    index={offset + 2}
+                                    isDelivered={projectsDelivered.card3}
+                                />
+                            </AgentBuilderFrame>
+                        );
+                    })}
 
-                    {/* 4th Card: More Card near 3rd Project - Built by Style Agent */}
                     <AgentBuilderFrame
                         id="builder-project-card-3"
                         agentName="Style"
                         action="styling"
                         color="#EAB308"
-                        label="card 04: more vault"
+                        label="card 05: more vault"
                         isBuilding={buildingStates.projects}
                         isDelivered={projectsDelivered.card4}
                     >
